@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Faster Than Goodbye</title>
+<meta name="claude:search" content="UKハードコア曲「Faster Than Goodbye」のミュージックビデオ。太い輪郭線の3Dアニメを、曲の再生に合わせてブラウザがその場で描く。英国の港町を夜から朝まで走り、跳ね橋を飛び越えて駅へ向かう。日本語訳の字幕つき。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+@font-face{font-family:dela;src:url(fonts/dela.woff2) format("woff2")}
+@font-face{font-family:kaku;src:url(fonts/kaku.woff2) format("woff2")}
+:root{--y:#ffdc00;--k:#17140f;--p:0%;--w:100vw}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b0a0c;overflow:hidden;overscroll-behavior:none;color:var(--k);font-family:kaku,sans-serif;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,#line:has(:focus-visible),#vol:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px var(--k)}
+#frame{position:fixed;inset:0;margin:auto;width:min(100vw,177.778vh);width:min(100dvw,177.778dvh);aspect-ratio:16/9;overflow:hidden}
+#v,#hit{position:absolute;inset:0;width:100%;height:100%;display:block}
+#v{opacity:0;transition:opacity .2s}
+.seen #v,.dead #v{opacity:1}
+.idle{cursor:none}
+#ja{position:absolute;left:4%;right:4%;bottom:3.2%;margin:0;text-align:center;pointer-events:none;font-size:max(15px,calc(var(--w)*.0235));line-height:1.35;color:#fff;-webkit-text-stroke:max(5px,calc(var(--w)*.0065)) var(--k);paint-order:stroke fill;transition:translate .16s ease-out}
+.nosub #ja{display:none}
+#start{position:absolute;left:4.9%;bottom:9.5%;display:flex;align-items:center;gap:16px;color:#fff;font-size:15px}
+.started:not(.ended) #start{display:none}
+.ended #start{left:0;right:0;justify-content:center;bottom:40%}
+.dead #start{left:4.9%;right:4.9%;bottom:9.5%}
+#go{position:relative;color:var(--k);display:flex;align-items:center;gap:.55em;min-height:52px;height:calc(var(--w)*.058);padding:0 1.15em 0 .95em;background:var(--y);border:3px solid var(--k);box-shadow:5px 5px 0 var(--k);font:max(19px,calc(var(--w)*.0215))/1 dela,sans-serif;overflow:hidden;white-space:nowrap}
+@media (hover:hover){#go:hover{background:#fff}#bar button:hover{background:var(--k);color:var(--y)}}
+#go:active{translate:5px 5px;box-shadow:0 0 0 var(--k)}
+#go.wait{background:linear-gradient(90deg,var(--y) var(--p),#fff6c2 0)}
+#go svg{width:.95em;height:1.05em}
+.dead #go svg,#go.wait svg{display:none}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:6px;padding:0 max(12px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left));background:var(--y);border-top:3px solid var(--k);transition:translate .16s ease-out;translate:0 105%;font:15px/1 dela,sans-serif}
+.started #bar{translate:none}
+.started.idle #bar,.dead #bar{translate:0 105%}
+.started:not(.idle) #ja{translate:0 calc(-1*var(--lift,0px))}
+#bar button{width:46px;height:52px;display:grid;place-items:center;flex:none}
+#bar svg{width:24px;height:24px}
+#pp .b,#pp.on .a,#mu .b,#mu.off .a{display:none}
+#pp.on .b,#mu.off .b{display:block}
+#cc{position:relative;font-size:14px}
+#cc[aria-pressed=false]::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:3px;background:currentColor;rotate:-24deg}
+#line{position:relative;flex:1;height:52px;min-width:60px;margin:0 12px 0 8px}
+#strip{position:absolute;inset:18px 0;border:3px solid var(--k);--t:0%}
+#strip::before{content:"";position:absolute;inset:0 0 0 var(--t);background:var(--k);opacity:.62}
+#strip::after{content:"";position:absolute;left:var(--t);top:-10px;bottom:-10px;width:9px;margin-left:-4.5px;background:#fff;border:3px solid var(--k)}
+#seek{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#tm{font-variant-numeric:tabular-nums;min-width:3em;text-align:right;white-space:nowrap}
+#vol{appearance:none;-webkit-appearance:none;width:84px;height:52px;background:none;margin:0 6px 0 0;cursor:pointer}
+#vol::-webkit-slider-runnable-track{height:3px;background:var(--k)}
+#vol::-moz-range-track{height:3px;background:var(--k)}
+#vol::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:20px;margin-top:-8.5px;background:#fff;border:3px solid var(--k)}
+#vol::-moz-range-thumb{width:4px;height:14px;background:#fff;border:3px solid var(--k);border-radius:0}
+@media (max-width:760px),(hover:none){#vol{display:none}}
+@media (max-width:420px){#bar button{width:42px}#bar{padding-left:4px;gap:0}}
+@media (max-aspect-ratio:1/1){
+#frame{inset:auto 0;top:max(12dvh,env(safe-area-inset-top));margin:0;overflow:visible}
+#ja{top:calc(100% + 26px);bottom:auto;font-size:20px;-webkit-text-stroke:0;translate:none!important}
+#start,.ended #start,.dead #start{left:20px;right:20px;top:calc(100% + 26px);bottom:auto;flex-direction:column;align-items:stretch}
+#go{justify-content:center;height:60px;font-size:21px;border-color:var(--y);box-shadow:none}
+.started.idle #bar{translate:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="frame">
+<canvas id="v" role="img" aria-label="Faster Than Goodbyeのミュージックビデオ"></canvas>
+<div id="hit"></div>
+<p id="ja" lang="ja"></p>
+<div id="start"><button id="go" type="button"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M1 0l18 11L1 22z" fill="currentColor"/></svg><span id="gt">再生</span></button><span id="msg" role="status"></span></div>
+</main>
+<div id="bar">
+<button id="pp" type="button" aria-label="再生"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="a" d="M5 2l16 10L5 22z"/><path class="b" d="M4 3h6v18H4zM14 3h6v18h-6z"/></svg></button>
+<div id="line"><div id="strip"></div><input id="seek" type="range" min="0" value="0" step="1" aria-label="再生位置"></div>
+<span id="tm">0:00</span>
+<button id="cc" type="button" aria-pressed="true" aria-label="日本語訳の字幕">訳</button>
+<button id="mu" type="button" aria-pressed="false" aria-label="消音"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 8h5l6-6v20l-6-6H2z"/><path class="a" d="M16 7.5h2.6v9H16zM20.4 4.5H23v15h-2.6z"/><path class="b" d="M16.2 9.6l1.9-1.9 5.2 5.2-1.9 1.9zM21.4 7.7l1.9 1.9-5.2 5.2-1.9-1.9z"/></svg></button>
+<input id="vol" type="range" min="0" max="100" value="100" aria-label="音量">
+<button id="fs" type="button" aria-label="全画面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
+</div>
+<noscript>この映像はJavaScriptで描いています。</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
