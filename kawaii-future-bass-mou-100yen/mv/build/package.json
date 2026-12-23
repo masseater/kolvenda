@@ -16,6 +16,6 @@
     "@expo-google-fonts/potta-one": "^0.4.1",
     "@expo-google-fonts/rocknroll-one": "^0.4.2",
     "esbuild": "^0.28.2",
-    "three": "0.187.0"
+    "three": "0.188.0"
   }
 }
