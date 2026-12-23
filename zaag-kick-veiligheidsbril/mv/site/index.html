@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VEILIGHEIDSBRIL MV</title>
+<meta name="claude:search" content="zaag kickの曲「VEILIGHEIDSBRIL」のミュージックビデオ。ブラウザで曲に合わせて3Dの映像をその場で描く。安全標識のピクトグラムが黄色い安全メガネをかけ、キックの数だけ木や数字や標識や画面を切る。3分5秒。再生、頭出し、全画面。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#0062b8;color:#17181a;font:400 14px/1.5 "BIZ UDPGothic",sans-serif}
+body.quiet{cursor:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;visibility:hidden;touch-action:manipulation}
+#intro{position:fixed;left:0;right:0;bottom:max(4vh,16px);display:grid;justify-items:center;gap:10px;padding:0 16px;color:#fff;text-align:center;pointer-events:none}
+#intro p{margin:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+#go{pointer-events:auto;position:relative;overflow:hidden;min-width:220px;min-height:60px;padding:0 28px;border-radius:8px;background:#ffb800;color:#17181a;font-weight:700;font-size:20px;box-shadow:0 5px 0 #a87500,0 14px 22px #00285a88}
+#go:active{transform:translateY(4px);box-shadow:0 1px 0 #a87500}
+#go:disabled{background:#e9e6df;box-shadow:none;font-size:15px;cursor:default}
+#fill{position:absolute;inset:0;background:#fff;opacity:.55;transform:scaleX(0);transform-origin:0 0}
+#label{position:relative}
+#bar{position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;height:60px;padding:0 10px;border-radius:8px;background:#f6f5f1;box-shadow:0 4px 0 #b9b6ae;transition:transform .25s cubic-bezier(.3,0,.2,1)}
+#bar.off{transform:translateY(90px)}
+#bar button{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:6px;background:none}
+#bar button:hover{background:#dedbd2}
+#bar svg{width:24px;height:24px;fill:currentColor}
+#saw{flex:1;min-width:0;height:44px;cursor:pointer;touch-action:none}
+#tm{flex:none;font:700 19px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid #d0121f;outline-offset:2px}
+#go:focus-visible{outline-color:#fff}
+@media(max-width:480px){#bar{gap:8px;padding:0 6px}#tm{font-size:16px}}
+@media(prefers-reduced-motion:reduce){#bar{transition:none}}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div id="intro"><button id="go"><span id="fill"></span><span id="label">再生</span></button><p>音が出ます。動きの速い映像です。</p></div>
+<div id="bar" hidden><button id="pp" aria-label="再生"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg></button><canvas id="saw" tabindex="0" role="slider" aria-label="再生位置" aria-valuemin="0" aria-valuemax="185"></canvas><span id="tm">0:00</span><button id="fs" aria-label="全画面"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v3H6v4H3zM14 3h7v7h-3V6h-4zM3 14h3v4h4v3H3zM18 14h3v7h-7v-3h4z"/></svg></button></div>
+<audio id="au" preload="auto"></audio>
+<script src="mv.js" defer></script>
+</body></html>
