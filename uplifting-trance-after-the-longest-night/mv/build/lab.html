@@ -1,0 +1,6 @@
+<!doctype html><body style="margin:0"><canvas id=c></canvas><script type=module>
+import {context} from "/js/gl.js";import {world} from "/js/world.js";
+const c=document.getElementById("c");const gl=context(c);
+const w=await world(gl,{land:"/land.png"});window.w=w;window.gl=gl;
+window.shot=async(S,W,H,ss=1)=>{c.width=W;c.height=H;w.size(Math.round(W*ss),Math.round(H*ss));const t=performance.now();w.draw(S,{w:W,h:H});gl.finish();const e=gl.getError();return {ms:Math.round(performance.now()-t),e,url:c.toDataURL("image/jpeg",.93)}};
+document.title="ok"</script>

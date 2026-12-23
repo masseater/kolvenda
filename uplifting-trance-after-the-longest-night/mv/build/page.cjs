@@ -1,0 +1,43 @@
+const { chromium } = require("playwright"), serve = require("./serve.cjs");
+(async () => {
+  const [, , out, W = 1280, H = 720, mode = "idle"] = process.argv, port = 9000 + Math.floor(Math.random() * 700);
+  const s = await serve(port), b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--autoplay-policy=user-gesture-required"] });
+  const p = await b.newPage({ viewport: { width: +W, height: +H }, hasTouch: +W < 500 });
+  p.on("pageerror", (e) => console.log("ERR", e.message.slice(0, 1500)));
+  p.on("console", (m) => !/GPU stall/.test(m.text()) && console.log(m.text().slice(0, 1500)));
+  p.on("requestfailed", (r) => console.log("FAIL", r.url().slice(0, 60), r.failure()?.errorText));
+  await p.goto(`http://127.0.0.1:${port}/`);
+  await p.waitForFunction(() => document.getElementById("stage").dataset.state === "ready", null, { timeout: 60000 });
+  await p.waitForTimeout(1500);
+  await p.screenshot({ path: `${out}-idle.jpg`, type: "jpeg", quality: 88 });
+  if (mode === "play") {
+    const st = () => p.evaluate(() => ({ s: stage.dataset.state, idle: stage.dataset.idle, now: document.getElementById("now").textContent, w: view.width, h: view.height }));
+    await p.click("#start", { force: true, noWaitAfter: true });
+    await p.waitForTimeout(6000);
+    console.log("play", JSON.stringify(await st()));
+    await p.mouse.move(+W / 2, +H / 2);
+    await p.evaluate(() => { const s = document.getElementById("seek"); s.value = 182.6; s.dispatchEvent(new Event("input")); });
+    await p.waitForTimeout(3500);
+    await p.mouse.move(+W / 2 + 9, +H / 2);
+    await p.waitForTimeout(300);
+    console.log("seek", JSON.stringify(await st()));
+    await p.keyboard.press("k");
+    await p.waitForTimeout(1500);
+    console.log("pause", JSON.stringify(await st()));
+    await p.screenshot({ path: `${out}-pause.jpg`, type: "jpeg", quality: 88 });
+    await p.keyboard.press("m");
+    await p.keyboard.press("ArrowRight");
+    await p.waitForTimeout(800);
+    console.log("right", JSON.stringify(await st()), await p.getAttribute("#mute", "aria-pressed"));
+    await p.evaluate(() => { const s = document.getElementById("seek"); s.value = 327; s.dispatchEvent(new Event("input")); });
+    await p.keyboard.press("k");
+    await p.waitForFunction(() => document.getElementById("stage").dataset.state === "end", null, { timeout: 40000 }).catch(() => console.log("no end"));
+    await p.waitForTimeout(1200);
+    console.log("end", JSON.stringify(await st()));
+    await p.screenshot({ path: `${out}-end.jpg`, type: "jpeg", quality: 88 });
+    await p.click("#start", { force: true, noWaitAfter: true });
+    await p.waitForTimeout(2500);
+    console.log("again", JSON.stringify(await st()));
+  }
+  await b.close(); s.close();
+})();
