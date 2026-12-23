@@ -1,0 +1,5 @@
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');const site=path.resolve(__dirname,'../site');
+const mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.woff2':'font/woff2'};
+const s=http.createServer((q,r)=>{const f=path.join(site,q.url==='/'?'index.html':q.url.split('?')[0]);fs.readFile(f,(e,d)=>e?(r.writeHead(404),r.end()):(r.writeHead(200,{'content-type':mime[path.extname(f)]||'x/y'}),r.end(d)))});
+s.listen(0,'127.0.0.1',async()=>{const [,,out,...ps]=process.argv;const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:960,height:540}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('http://127.0.0.1:'+s.address().port+'/');await p.evaluate(async()=>{window.m=await import('/js/main.js');m.ctl.hold=true;document.getElementById('go').hidden=true});
+for(const q of ps){await p.evaluate(q=>m.draw(q,true),+q);await p.screenshot({path:out+q+'.png'})}await b.close();s.close()})

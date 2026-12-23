@@ -1,0 +1,9 @@
+<!doctype html><style>@font-face{font-family:Cabin;src:url(fonts/cabin.woff2);font-weight:400 700;font-stretch:75% 100%}body{margin:0;background:#000}</style><canvas id=v></canvas>
+<script type=module>
+import * as core from "./js/core.js";import {PAL,makeGL} from "./js/ink.js";import {show,frameNo,flags} from "./js/show.js";
+await core.load();await document.fonts.load("700 40px Cabin");
+const W=+new URLSearchParams(location.search).get("w")||960;
+const src=document.createElement("canvas");src.width=W;src.height=W*9/16;const c=src.getContext("2d");const v=document.getElementById("v"),gl=makeGL(v);
+window.go=(t)=>{const s=W/1920;c.setTransform(s,0,0,s,0,0);c.globalAlpha=1;c.fillStyle="#000";c.fillRect(0,0,1920,1080);const p=show(c,t);gl(src,p,frameNo(t));return v.toDataURL("image/jpeg",.9)};
+window.BAR=core.BAR;window.flags=flags;window.ready=1;
+</script>

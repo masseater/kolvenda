@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>N29 MV</title>
+<meta name="claude:search" content="UKガレージの曲「N29」（134 BPM、3分19秒）のミュージックビデオ。深夜バスN29で隣り合った二人が、降りるはずの停留所を過ぎて夜明けまで乗り続ける。声ネタの STAY / ON / ME / UP を、道路、街灯、橋、バスの形をした文字で見せる。20世紀半ばのロンドンの交通ポスターのような粒子の版画調で、曲の再生位置に合わせて毎フレーム描く。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:Cabin;src:url(fonts/cabin.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#14110f;color:#f5ecd7;overflow:hidden}
+body{display:grid;place-items:center;font:600 15px/1.3 Cabin,"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif;-webkit-tap-highlight-color:transparent}
+#stage{position:relative;--u:.5px}
+#v{display:block;width:100%;height:100%}
+.quiet{cursor:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+[hidden]{display:none!important}
+#go{position:absolute;inset:0;width:100%;height:100%}
+#go svg{position:absolute;left:75.25%;top:41.65%;width:7%;transform:translate(-42%,-50%);fill:#14110f;transition:transform .16s cubic-bezier(.2,.9,.2,1)}
+#go:hover svg{transform:translate(-42%,-50%) scale(1.14)}
+#note{position:absolute;left:0;right:0;bottom:2.4%;text-align:center;font-size:max(14px,calc(var(--u)*40));font-weight:700}
+.over #go svg{left:50%;top:54%;transform:translate(-46%,-50%)}
+.over #go:hover svg{transform:translate(-46%,-50%) scale(1.14)}
+.over #note{color:#3a2c42;bottom:28%}
+.over #go svg{fill:#c8161d}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:#14110ff7;transition:transform .22s ease-out}
+#bar.away{transform:translateY(102%)}
+#bar button{width:44px;height:44px;flex:none;display:grid;place-items:center}
+#bar svg{width:24px;height:24px;fill:currentColor;stroke:currentColor;stroke-width:0}
+#bar button:hover{color:#ffc94a}
+button:focus-visible,#seek:focus-visible{outline:3px solid #ffc94a;outline-offset:2px}
+#go:focus-visible{outline-offset:-6px}
+[data-on=true] .a,[data-on=false] .b{display:none}
+#track{position:relative;flex:1;height:44px;min-width:80px}
+#line{position:absolute;left:8px;right:8px;top:19px;height:6px;background:#5a4a44;--p:0}
+#line::before{content:"";position:absolute;inset:0;background:#d11f1c;transform-origin:0 0;transform:scaleX(var(--p))}
+#line i{position:absolute;top:-3px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#f5ecd7;border:3px solid #14110f}
+#seek{position:absolute;inset:0;width:100%;height:100%;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:26px;border-radius:4px;background:#ffc94a;border:3px solid #14110f}
+#seek::-moz-range-thumb{width:12px;height:22px;border-radius:4px;background:#ffc94a;border:3px solid #14110f}
+#tm{flex:none;font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
+@media (max-width:480px){#bar{gap:6px;padding-left:8px;padding-right:8px}#tm{min-width:0;font-size:13px}#line i:not(:nth-child(1),:nth-child(4),:nth-child(6),:nth-child(8),:nth-child(10)){display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="v" role="img" aria-label="深夜バスN29で夜を越す二人を、版画調の絵で描いたミュージックビデオ"></canvas>
+<button id="go" type="button" aria-label="再生"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 1.6 22 12 4 22.4z"/></svg><span id="note">再生</span></button>
+</div>
+<div id="bar" hidden>
+<button id="pp" type="button" data-on="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M5 2.5 21 12 5 21.5z"/><path class="b" d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
+<div id="track"><div id="line"></div><input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="再生位置"></div>
+<span id="tm">0:00</span>
+<button id="mu" type="button" data-on="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5h4.5L13 4v16l-5.500-4.500H3z"/><path class="a" d="M15.500 7.600a5.600 5.600 0 0 1 0 8.800M17.800 4.800a9.400 9.400 0 0 1 0 14.400" fill="none" stroke-width="2"/><path class="b" d="m15.500 9 6 6m0-6-6 6" fill="none" stroke-width="2.200"/></svg></button>
+<button id="fs" type="button" aria-label="全画面"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6" fill="none" stroke-width="2.600"/></svg></button>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

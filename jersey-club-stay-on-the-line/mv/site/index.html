@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Stay on the Line MV</title>
+<meta name="claude:search" content="ジャージークラブ曲「Stay on the Line」のミュージックビデオ。動画ファイルを使わず、曲の再生に合わせてブラウザがその場で全カットを3Dで描く。5本の電線が五線譜になり、赤い肩の黒い鳥が音符として止まって踊る。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+@font-face{font-family:over;src:url(fonts/overpass-900.woff2) format("woff2");font-weight:900}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#c3cacb;overflow:hidden;overscroll-behavior:none;font-family:"Hiragino Sans","Yu Gothic",YuGothic,"Noto Sans JP",Meiryo,sans-serif}
+#v{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}
+button{font-family:inherit;font-weight:700;font-size:15px;line-height:1;color:#f3f1ea;background:#121315;border:0;border-radius:2px;min-height:44px;cursor:pointer;white-space:nowrap}
+button:hover{background:#c9180f}
+button:active{background:#8f0f09}
+button:focus-visible{outline:3px solid #f2b01e;outline-offset:2px}
+#go{position:fixed;left:50%;top:80%;transform:translate(-50%,-50%);font-size:17px;min-width:128px;padding:0 26px;opacity:0}
+.ready #go{opacity:1}
+.end #go{top:auto;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%)}
+#note{position:fixed;left:0;right:0;top:40%;margin:0;padding:0 24px;text-align:center;color:#121315;font-size:16px;line-height:1.7}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#121315;color:#f3f1ea;transform:translateY(calc(100% + 60px));transition:transform .18s ease-out;padding:0 max(16px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+#bar.on{transform:none}
+#wire{position:relative;height:28px;margin-top:-14px}
+#wire::before,#done{content:"";position:absolute;left:0;top:13px;height:3px;background:#5d6063;width:100%}
+#wire::before{background:#6a6d70}
+#done{background:#e0261a;width:0}
+#bird{position:absolute;left:0;top:-23px;width:40px;height:38px;margin-left:-20px;pointer-events:none}
+#seek{position:absolute;inset:-14px 0 0;width:100%;height:42px;margin:0;opacity:0;cursor:pointer}
+#wire:has(:focus-visible){outline:3px solid #f2b01e;outline-offset:2px}
+#row{display:flex;align-items:center;gap:4px;font-size:15px}
+#row button{padding:0 14px;min-width:64px}
+#pp{margin-left:-14px}
+#fs{margin-right:-14px}
+#tm{font-variant-numeric:tabular-nums;font-weight:700;margin:0 auto 0 8px}
+@media (prefers-reduced-motion:reduce){#bar{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="v" role="img" aria-label="Stay on the Lineのミュージックビデオ"></canvas>
+<p id="note" hidden>このブラウザではWebGL2が使えないため、映像を描けません。音だけ再生できます。</p>
+<button id="go" type="button">再生</button>
+<div id="bar" hidden>
+<div id="wire"><div id="done"></div>
+<svg id="bird" viewBox="0 0 40 38" aria-hidden="true"><g stroke="#121315" stroke-width="1.6" stroke-linejoin="round"><path d="M18 29v8M22 28v9" fill="none"/><path d="M34 8.5 39 10l-5 2z" fill="#b99a72"/><path d="M1 34c3-6 8-15 15-20 4-3 5-9 10-10.500 5-1 8.500 2 8.500 6.500 0 9-5 19-14 20-6 .5-9-1-12 1z" fill="#f6f4ee"/><path d="M9 26c2-6 7-10 13-10 0 6-4 11-13 10z" fill="#e0261a"/></g><circle cx="29.500" cy="8.500" r="1.500" fill="#121315"/></svg>
+<input id="seek" type="range" min="0" max="1000" value="0" aria-label="再生位置"></div>
+<div id="row"><button id="pp" type="button">再生</button><span id="tm">0:00 / 2:47</span><button id="mu" type="button" aria-pressed="false">消音</button><button id="fs" type="button">全画面</button></div>
+</div>
+<noscript>この映像はJavaScriptで描いています。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

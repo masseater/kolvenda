@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset=utf-8><style>@font-face{font-family:zen;src:url(fonts/zen.woff2)}@font-face{font-family:kai;src:url(fonts/kai.woff2)}@font-face{font-family:bod;src:url(fonts/bod.woff2)}body{margin:0;background:#000}canvas{display:block;width:100vw;height:100vh}</style><canvas id=v></canvas>
+<script type=module>
+await Promise.all([["zen","潮"],["kai","潮"],["bod","S"]].map(([f,t])=>document.fonts.load("40px "+f,t)));
+const {view}=await import("./view.js");const cv=document.getElementById("v");const V=view(cv);V.size(innerWidth,innerHeight);
+window.shot=(t)=>{const f=V.draw(t,innerWidth/innerHeight,{});V.finish();return f&&{shot:f.shot,b:f.S.b}};window.ready=1;
+</script>

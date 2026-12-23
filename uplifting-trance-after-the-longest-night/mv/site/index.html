@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>After the Longest Night MV</title>
+<meta name="claude:search" content="アップリフティングトランスの曲「After the Longest Night」のミュージックビデオ。ブラウザの中でリアルタイムに描く3D映像を、漆の蓋に金銀の粉と貝で描いた蒔絵に見せる。白鳥の群れが雪山の湖から飛び立ち、雲海の上の夜空を越えて日の出に着く。羽ばたき、オーロラ、星、水の輪が曲の音符に合わせて動く。再生、シーク、全画面表示ができる。music video, visualizer, WebGL, maki-e lacquer, mother-of-pearl inlay.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" data-state="load">
+  <canvas id="view" role="img" aria-label="雪山の湖から白鳥の群れが飛び立ち、夜の雲海を越えて日の出を迎える蒔絵風の映像"></canvas>
+  <button id="start" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2v15.6L20 12z"/></svg><span id="label">読み込み中</span></button>
+  <div id="bar">
+    <button id="play" type="button" aria-label="一時停止"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/><path class="off" d="M7 4.2v15.6L20 12z"/></svg></button>
+    <time id="now">0:00</time>
+    <div id="track"><canvas id="wave" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="328" step="0.1" value="0" aria-label="再生位置"></div>
+    <time id="all">5:28</time>
+    <button id="mute" type="button" aria-label="消音" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9v6h4l5.5 4.5v-15L7.500 9z"/><path class="on" d="M16 8.300a5 5 0 0 1 0 7.400M18.700 5.600a9 9 0 0 1 0 12.800" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"/><path class="off" d="m16.500 9.500 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"/></svg></button>
+    <button id="full" type="button" aria-label="全画面"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500V4h5.500M14.500 4H20v5.500M20 14.500V20h-5.500M9.500 20H4v-5.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button>
+  </div>
+  <p id="note" role="alert" hidden></p>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

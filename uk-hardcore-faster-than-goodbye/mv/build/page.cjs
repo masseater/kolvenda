@@ -1,0 +1,10 @@
+const {chromium,devices}=require('playwright');
+(async()=>{const [,,out='tmp/page']=process.argv;const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=user-gesture-required']});
+const S=[['pc',{viewport:{width:1280,height:800}}],['phone',{...devices['iPhone 13'],defaultBrowserType:undefined}],['land',{...devices['iPhone 13 landscape'],defaultBrowserType:undefined}]];
+await Promise.all(S.map(async([n,o])=>{const c=await b.newContext(o),p=await c.newPage();p.on('pageerror',e=>console.log(n,'ERR',e.message.slice(0,400)));p.on('console',m=>{if(/error/.test(m.type()))console.log(n,m.text().slice(0,300))});const t0=Date.now();
+await p.goto('http://127.0.0.1:8124/index.html');await p.waitForFunction('document.body.classList.contains("seen")',null,{timeout:90000});console.log(n,'poster',Date.now()-t0);await p.waitForTimeout(300);await p.screenshot({path:`${out}-${n}-0.png`});
+await p.click('#go');await p.waitForTimeout(200);await p.screenshot({path:`${out}-${n}-1.png`});await p.waitForFunction('mv.up&&mv.a.playing',null,{timeout:120000});console.log(n,'ready',Date.now()-t0);await p.waitForTimeout(1500);
+console.log(n,JSON.stringify(await p.evaluate(()=>{const d=mv.a.debug(),i=mv.stage().ink.r.info;return{q:mv.q,dur:d.buf.duration,trim:d.trim,shown:d.shown,raw:d.raw,w:mv.stage().ink.w,mem:i.memory,types:mv.stage().types.size}})));
+let i=2;for(const s of [88,128,171]){await p.evaluate(s=>{const e=document.getElementById('seek');e.value=s*10;e.dispatchEvent(new Event('input'));e.dispatchEvent(new Event('change'))},s);await p.waitForTimeout(i===3?4500:900);await p.screenshot({path:`${out}-${n}-${i++}.png`})}
+await p.evaluate(()=>{const e=document.getElementById('seek');e.value=2440;e.dispatchEvent(new Event('input'));e.dispatchEvent(new Event('change'))});await p.waitForTimeout(2500);await p.screenshot({path:`${out}-${n}-5.png`});console.log(n,await p.evaluate('document.body.className'));await c.close()}));
+await b.close()})()

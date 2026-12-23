@@ -1,0 +1,44 @@
+const { chromium } = require("playwright"), http = require("http"), fs = require("fs"), path = require("path");
+const S = path.join(__dirname, "../site");
+const T = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".woff2": "font/woff2", ".mp3": "audio/mpeg" };
+(async () => {
+  const range = process.env.RANGE !== "0";
+  const srv = http.createServer((q, r) => {
+    const f = path.join(S, q.url === "/" ? "index.html" : q.url.split("?")[0]);
+    if (!fs.existsSync(f)) return r.writeHead(404).end();
+    const n = fs.statSync(f).size, h = { "content-type": T[path.extname(f)] }, m = range && q.headers.range && q.headers.range.match(/bytes=(\d+)-(\d*)/);
+    if (m) { const a = +m[1], b = m[2] ? +m[2] : n - 1; r.writeHead(206, { ...h, "accept-ranges": "bytes", "content-range": `bytes ${a}-${b}/${n}`, "content-length": b - a + 1 }); return fs.createReadStream(f, { start: a, end: b }).pipe(r); }
+    r.writeHead(200, { ...h, "content-length": n }); fs.createReadStream(f).pipe(r);
+  });
+  await new Promise((r) => srv.listen(0, r));
+  const [w, h, tag] = [+process.argv[2], +process.argv[3], process.argv[4]];
+  const b = await chromium.launch({ channel: undefined, args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+  const p = await b.newPage({ viewport: { width: w, height: h }, hasTouch: w < 500, isMobile: w < 500, deviceScaleFactor: 1 });
+  p.on("pageerror", (e) => console.log("ERR", e.message.slice(0, 600)));
+  p.on("console", (m) => { if (!/GPU stall|ReadPixels/.test(m.text())) console.log(m.type(), m.text().slice(0, 300)); });
+  p.on("response", (r) => r.status() >= 400 && console.log(r.status(), r.url()));
+  await p.goto(`http://127.0.0.1:${srv.address().port}/`);
+  await p.waitForFunction(() => document.getElementById("go").textContent === "再生", null, { timeout: 40000 });
+  await p.waitForTimeout(600);
+  await p.screenshot({ path: `p_${tag}_0.png` });
+  await p.click("#go");
+  await p.waitForTimeout(1800);
+  const st = () => p.evaluate(async () => { const a = document.getElementById("au"), m = { ctl: globalThis.__mv }; return { t: +a.currentTime.toFixed(3), shown: +m.ctl.time().toFixed(3), paused: a.paused, tier: m.ctl.tier, bar: document.getElementById("bar").className, sw: document.documentElement.scrollWidth, src: a.src.slice(0, 5) }; });
+  console.log(tag, "play", JSON.stringify(await st()));
+  await p.evaluate(() => { const s = document.getElementById("seek"); s.value = 572; s.dispatchEvent(new Event("input")); });
+  await p.waitForTimeout(1500);
+  console.log(tag, "seek", JSON.stringify(await st()));
+  await p.screenshot({ path: `p_${tag}_1.png` });
+  await p.keyboard.press("Space");
+  await p.waitForTimeout(400);
+  console.log(tag, "pause", JSON.stringify(await st()));
+  await p.keyboard.press("Space");
+  await p.evaluate(() => { const s = document.getElementById("seek"); s.value = 996; s.dispatchEvent(new Event("input")); });
+  await p.waitForTimeout(3200);
+  console.log(tag, "end", JSON.stringify(await st()), await p.evaluate(() => document.getElementById("go").textContent + document.getElementById("go").hidden));
+  await p.screenshot({ path: `p_${tag}_2.png` });
+  await p.click("#go");
+  await p.waitForTimeout(1200);
+  console.log(tag, "again", JSON.stringify(await st()));
+  await b.close(); srv.close();
+})();

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>快速特急 車庫行き MV</title>
+<meta name="claude:search" content="speedspeedgarageの曲「快速特急 車庫行き」のミュージックビデオ。動画ファイルを使わず、曲の再生に合わせてブラウザが3Dの夜行列車をその場で描く。隣を走る電車の窓に見える人を、途切れないカメラで追う。歌詞は車内や車体の電光表示と、線路をまたぐ看板に出る。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+@font-face{font-family:mp;font-weight:800;src:url(fonts/mp800.woff2) format("woff2")}
+@font-face{font-family:mp;font-weight:900;src:url(fonts/mp900.woff2) format("woff2")}
+@font-face{font-family:dot;src:url(fonts/dot.woff2) format("woff2")}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#04060f;overflow:hidden;overscroll-behavior:none}
+body{font:800 15px/1.4 mp,"Hiragino Sans","Yu Gothic",sans-serif;color:#f3e9d2}
+#v{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid #ffb45e;outline-offset:3px}
+#go{pointer-events:none;position:fixed;left:50%;bottom:max(9vh,28px);transform:translateX(-50%);background:linear-gradient(90deg,#d8261b calc(var(--p,0)*100%),#5a1512 0);padding:15px 46px;border-radius:4px;font-size:19px;white-space:nowrap}
+#go.ok{pointer-events:auto;background:#d8261b}#go.ok:hover{background:#ee3527}#go.wait{opacity:.6}
+#msg{position:fixed;inset:auto 16px 30%;text-align:center}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:12px max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:rgba(7,9,20,.9);transform:translateY(102%);transition:transform .18s ease-out}
+#bar.on{transform:none}
+#bar button{background:none;padding:0 8px;min-width:56px;white-space:nowrap}#bar button:hover{color:#ffb45e}
+#tm{font-variant-numeric:tabular-nums;white-space:nowrap}
+#seek{flex:1;min-width:60px;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+#seek::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#d8261b var(--x,0%),#4a5270 0)}
+#seek::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#d8261b var(--x,0%),#4a5270 0)}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:16px;margin-top:-5px;border-radius:3px;background:#f3e9d2}
+#seek::-moz-range-thumb{width:26px;height:16px;border:0;border-radius:3px;background:#f3e9d2}
+[hidden]{display:none!important}
+@media(max-width:560px){#bar{flex-wrap:wrap}#seek{order:-1;flex:1 0 100%}#tm{margin-right:auto}}
+@media(prefers-reduced-motion:reduce){#bar{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="v" role="img" aria-label="夜の電車に乗り、並走する電車の窓の人を追うミュージックビデオ"></canvas>
+<button id="go" type="button">再生</button>
+<p id="msg" hidden></p>
+<div id="bar" hidden>
+<button id="pp" type="button">再生</button>
+<span id="tm">0:00 / 3:05</span>
+<input id="seek" type="range" min="0" max="185" step="0.05" value="0" aria-label="再生位置">
+<button id="mu" type="button" aria-pressed="false">消音</button>
+<button id="fs" type="button">全画面</button>
+</div>
+<noscript>この映像はJavaScriptで描いています。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

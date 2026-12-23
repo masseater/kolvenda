@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Slack Water MV</title>
+<meta name="claude:search" content="リキッドファンク曲「Slack Water」のミュージックビデオ。紙を重ねた立体の海図の上を、折り紙の舟が引き潮で沖へ流され、上げ潮で港へ帰る。動画ファイルを使わず、曲の再生位置に合わせてブラウザがその場で描く。5分03秒。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+@font-face{font-family:zen;src:url(fonts/zen.woff2) format("woff2")}
+@font-face{font-family:kai;src:url(fonts/kai.woff2) format("woff2")}
+@font-face{font-family:bod;src:url(fonts/bod.woff2) format("woff2")}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#8fcbe2;color:#2b2a3d;overflow:hidden;overscroll-behavior:none;font:16px/1.4 zen,"Hiragino Mincho ProN","Yu Mincho",serif}
+#v{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;white-space:nowrap}
+#go{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);min-width:9.5em;min-height:64px;padding:.3em 1.4em;font-size:26px;color:#fff;background:#b0127a;border:0;border-radius:2px;filter:none;box-shadow:3px 4px 0 #6e0a4c,7px 10px 0 rgba(43,42,61,.28)}
+#go:hover{background:#c4188a}
+#go:active{translate:3px 4px;box-shadow:0 0 0 #6e0a4c,3px 4px 0 rgba(43,42,61,.28)}
+#go[aria-busy=true]{background:#7d6a86;box-shadow:3px 4px 0 #54465c,7px 10px 0 rgba(43,42,61,.28);cursor:default}
+#note{position:fixed;left:16px;right:16px;top:calc(50% + 62px);text-align:center;margin:0;font-size:15px}
+#bar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:0 14px;padding:8px max(16px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:#fffaf0;box-shadow:0 -5px 0 rgba(43,42,61,.22);transform:translateY(115%);transition:transform .18s ease-out}
+#bar.on{transform:none}
+#bar button{min-width:60px;min-height:44px;padding:0 8px;background:none;border:0;border-radius:2px;font-size:16px}
+#bar button:hover{color:#b0127a}
+#bar button:active{background:#efe4cc}
+#pp{font-size:18px}
+:is(button,#seek):focus-visible{outline:3px solid #b0127a;outline-offset:1px}
+#line{position:relative;height:56px;min-width:0}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+#seek{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#line:has(:focus-visible){outline:3px solid #b0127a;outline-offset:1px}
+#end{display:flex;align-items:center;gap:2px}
+#tm{font:italic 17px/1 bod,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:620px){#bar{grid-template-columns:auto 1fr auto}#line{grid-column:1/-1;order:-1}#tm{justify-self:start}}
+@media (prefers-reduced-motion:reduce){#bar{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="v" role="img" aria-label="Slack Waterのミュージックビデオ。紙を重ねた海図の上を折り紙の舟が進む。"></canvas>
+<button id="go" type="button" aria-busy="true" disabled>読込中</button>
+<p id="note" hidden></p>
+<div id="bar" hidden>
+<button id="pp" type="button">再生</button>
+<div id="line"><canvas id="cv" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="再生位置"></div>
+<span id="tm">0:00 / 5:03</span>
+<span id="end"><button id="mu" type="button" aria-pressed="false">消音</button><button id="fs" type="button">全画面</button></span>
+</div>
+<audio id="au" src="slack-water.mp3" preload="auto"></audio>
+<noscript>この映像はJavaScriptで描いています。</noscript>
+<script type="module">
+import("./app.js").catch((e) => {
+console.warn(e);
+const b = document.getElementById("go");
+b.disabled = false;
+b.setAttribute("aria-busy", "false");
+b.textContent = "読み込み直す";
+b.onclick = () => location.reload();
+});
+</script>
+</body>
+</html>

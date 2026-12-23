@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:dela;src:url(fonts/dela.woff2)}</style><canvas id=c width=192 height=108></canvas>
+<script type=module>
+import {renderer} from "./js/gl.js";import {setData} from "./js/data.js";import {frame} from "./js/show.js";
+setData(await (await fetch("data.json")).json());await document.fonts.load("20px dela","待4");
+const c=document.getElementById("c"),R=renderer(c),gl=R.gl,FPS=1/.0375,lite=!location.search,GW=48,GH=27,lin=Array.from({length:256},(_,v)=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});
+window.run=async(t0,t1)=>{window.top1=[];window.keys=new Set();
+  const px=new Uint8Array(192*108*4),N=GW*GH,ext=new Float32Array(N),dir=new Int8Array(N),ev=Array.from({length:N},()=>[]),out=[],RE=new Map();let first=true;const lum=new Float32Array(N);
+  for(let f=Math.round(t0*FPS);f<t1*FPS;f++){
+    const t=f/FPS;const F=frame(t/.075+.01,1920,1080,{});if(lite){F.shadow=false;F.line=0;}R.draw(F);gl.readPixels(0,0,192,108,gl.RGBA,gl.UNSIGNED_BYTE,px);
+    const hot=new Uint8Array(N);
+    for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){let s=0;for(let v=0;v<4;v++)for(let u=0;u<4;u++){const k=((y*4+v)*192+x*4+u)*4;s+=.2126*lin[px[k]]+.7152*lin[px[k+1]]+.0722*lin[px[k+2]];}
+      const L=s/16,i=y*GW+x;lum[i]=L;if(first){ext[i]=L;continue;}
+      const d=L-ext[i];
+      if(dir[i]>=0&&L>ext[i]&&dir[i]>0)ext[i]=L;else if(dir[i]<0&&L<ext[i])ext[i]=L;
+      else if(Math.abs(d)>=.1&&Math.min(L,ext[i])<.8){dir[i]=d>0?1:-1;ext[i]=L;ev[i].push(t);}
+      while(ev[i].length&&ev[i][0]<=t-1)ev[i].shift();
+      if(ev[i].length>6)hot[i]=1;}
+    first=false;let full=0,reg=0,coh=0;for(let i=0;i<N;i++)full+=hot[i];
+    for(let ry=0;ry<=GH-9;ry+=3)for(let rx=0;rx<=GW-16;rx+=4){let n=0,m=0;for(let y=0;y<9;y++)for(let x=0;x<16;x++){n+=hot[(ry+y)*GW+rx+x];m+=lum[(ry+y)*GW+rx+x]/144;}reg=Math.max(reg,n/144);
+      const key=ry*100+rx,o=RE.get(key)||{e:m,d:0,v:[]};RE.set(key,o);const d=m-o.e;if((o.d>0&&d>0)||(o.d<0&&d<0))o.e=m;else if(Math.abs(d)>=.1&&Math.min(m,o.e)<.8){o.d=d>0?1:-1;o.e=m;o.v.push(t);(o.h=o.h||[]).push([+(t/1.2).toFixed(2),+m.toFixed(2)]);}while(o.v.length&&o.v[0]<=t-1)o.v.shift();if(o.v.length>6&&o.v.length>(window.top1[1]||0))window.top1=[+(t/1.2).toFixed(2),o.v.length,`x${rx} y${ry}`,o.h.slice(-o.v.length).map(a=>a.join(':')).join(' ')];if(o.v.length>6)window.keys.add(key);coh=Math.max(coh,o.v.length);}
+    if(t>=t0+1||t0===0)out.push([t,+reg.toFixed(3),+(full/N).toFixed(3),coh]);
+    if(f%20===0)await new Promise(r=>setTimeout(r));
+  }
+  window.top1.push(window.keys.size+' regions');return out;
+};window.ready=1;
+</script>

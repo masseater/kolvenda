@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>PLEASE HOLD MV</title>
+<meta name="claude:search" content="Browser music video for the speed garage track PLEASE HOLD (134 BPM, 3:59). It starts on one CRT television showing a 1997 New Year's Eve British teletext service, then pulls out to walls of televisions, a tower block whose windows are pixels, and eleven towers spelling a phone number. Press play to watch in real-time WebGL 3D; seek, mute, restart and full screen. Looks like Ceefax block graphics.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="font/dot.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:dot;src:url(font/dot.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;background:#000;color:#fff;overflow:hidden;font:18px/1 dot,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+#v{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:block;touch-action:manipulation}
+#no{position:fixed;inset:0;display:grid;place-content:center;padding:32px;line-height:1.8;max-width:34em;margin:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid #fff;outline-offset:2px}
+#go{position:fixed;left:50%;transform:translateX(-50%);min-width:11em;height:3em;padding:0 1.4em;background:#f00;font-size:clamp(20px,2.6vmin,30px);overflow:hidden;white-space:nowrap}
+#go i{position:absolute;inset:0;width:0;background:#00f}
+#go span{position:relative}
+#go:hover{background:#fff;color:#f00}
+#go.busy,#go.busy:hover{background:#222;color:#fff;cursor:progress}
+#bar{position:fixed;left:0;right:0;bottom:0;background:rgb(0 0 0/.94);padding:10px max(16px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));opacity:0;pointer-events:none;transition:opacity .15s}
+#bar.on{opacity:1;pointer-events:auto}
+#sk{position:relative;height:40px}
+#wv{width:100%;height:100%;display:block}
+#seek{position:absolute;inset:-6px 0;width:100%;height:calc(100% + 12px);opacity:0;cursor:pointer;margin:0}
+#sk:has(:focus-visible){outline:4px solid #fff;outline-offset:2px}
+#k{display:flex;align-items:center;gap:4px 26px;flex-wrap:wrap}
+#k button{height:44px;padding:0 2px}
+#pp{color:#f33;min-width:2.2em;text-align:left}
+#re{color:#0f0}
+#mu{color:#ff0;min-width:4.2em;text-align:left}
+#fs{color:#0ff}
+#tm{margin-left:auto;font-variant-numeric:tabular-nums}
+@media(max-width:480px){#k{gap:0 13px;font-size:15px}#k #mu{min-width:4em}}
+@media(prefers-reduced-motion:reduce){#bar{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="v"></canvas>
+<p id="no" hidden>この端末のブラウザではWebGL2が使えないため、映像を表示できません。音だけ再生できます。</p>
+<button id="go" type="button"><i></i><span>再生</span></button>
+<div id="bar" hidden>
+<div id="sk"><canvas id="wv" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="1000" value="0" aria-label="再生位置"></div>
+<div id="k"><button id="pp" type="button">停止</button><button id="re" type="button">最初から</button><button id="mu" type="button" aria-pressed="false">消音</button><button id="fs" type="button">全画面</button><span id="tm">0:00 / 3:59</span></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

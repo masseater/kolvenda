@@ -1,0 +1,23 @@
+[package]
+name = "film"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+glam = "0.30"
+rayon = "1.12"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+serde_json = "1"
+fontdue = "0.9"
+hound = "3.5"
+
+[profile.release]
+opt-level = 3
+lto = false
+codegen-units = 8
+panic = "abort"
+debug = false
+
+[[bin]]
+name = "film"
+path = "src/main.rs"

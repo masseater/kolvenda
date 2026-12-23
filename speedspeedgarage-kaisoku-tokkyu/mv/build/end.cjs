@@ -1,0 +1,9 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const mode=process.argv[2];
+if(mode=='end'){const p=await b.newPage({viewport:{width:640,height:360}});const er=[];p.on('pageerror',e=>er.push(e.message));await p.goto('http://127.0.0.1:8124/index.html');await p.waitForSelector('#go.ok');await p.focus('#go');await p.keyboard.press('Enter');await p.waitForTimeout(600);
+const S=()=>p.evaluate(async()=>{const {ctl}=await import('/js/main.js');return [ctl.pl.playing,+ctl.pl.time().toFixed(2),ctl.pl.muted,document.getElementById('pp').textContent,document.getElementById('mu').textContent,document.getElementById('bar').className,document.getElementById('tm').textContent].join('/')});
+console.log('start',await S());await p.keyboard.press('m');console.log('mute',await S());await p.keyboard.press('m');await p.keyboard.press(' ');await p.waitForTimeout(300);const a=await S();await p.waitForTimeout(500);console.log('pause',a,await S());await p.keyboard.press('ArrowRight');await p.waitForTimeout(300);console.log('right',await S());
+await p.evaluate(async()=>{const {ctl}=await import('/js/main.js');ctl.pl.seek(183.6)});await p.keyboard.press(' ');await p.waitForTimeout(2800);console.log('end',await S());await p.keyboard.press(' ');await p.waitForTimeout(700);console.log('again',await S());await p.waitForTimeout(3000);console.log('hidebar',await S(),er.join()||'no errors');}
+else{const c=await chromium.launch({args:['--disable-gpu','--disable-software-rasterizer','--disable-3d-apis']});const p=await c.newPage();await p.goto('http://127.0.0.1:8124/index.html');await p.waitForTimeout(2500);console.log('nogl',await p.evaluate(()=>[msg.hidden,msg.textContent,go.className].join('/')));await c.close()}
+await b.close()})().catch(e=>{console.log('FAIL',e.message.slice(0,500));process.exit(1)});

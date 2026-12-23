@@ -1,0 +1,23 @@
+import * as T from "three";
+import { G, SKY, FINAL, POST, col } from "./ink.js";
+const base = { mono: 0, lamp: 0, cut: 1e6, win: 0.12, key: [0.5, 0.7, -0.5], lit: "#ffffff", shd: "#7a78b0", fog: "#8fb0d0", f0: 40, f1: 190, fa: 0.85, A: "#2a62c0", B: "#7fc0ea", C: "#e8f6ff", stars: 0, sun: [0, 0.1, 1], sunR: 0, sunC: "#fff6d8", cov: 0, cl: "#ffffff", cd: "#a9c4e6", ray: 0, r1: "#ffdc00", r2: "#ff3d7f", rim: "#fff2c0", rimA: 0, ink: "#0d0b12", sea0: "#0b4f7a", sea1: "#1f86a8", sea2: "#eafcff", far0: 45, far1: 150 };
+export const PAL = {
+  sodium: { ...base, mono: 1, lamp: 1, win: 0.05, key: [0.4, 0.8, 0.2], A: "#06060b", B: "#0a090e", C: "#1c1206", fog: "#0f0a06", f0: 26, f1: 120, stars: 0.9, rim: "#ffb21a", rimA: 0.9, ink: "#060507", far0: 60, far1: 160 },
+  blue: { ...base, win: 0.2, key: [0.75, 0.42, 0.35], lit: "#a9c4f0", shd: "#3b4a92", fog: "#4f7fb4", f0: 30, f1: 170, A: "#0e1c52", B: "#2c55a6", C: "#8fd6cc", stars: 0.7, rim: "#c8fff0", rimA: 0.75, ink: "#080a1c", sea0: "#0c2560", sea1: "#1d4a94", sea2: "#a6f0e0" },
+  rave: { ...base, win: 0.35, key: [-0.55, 0.62, -0.5], lit: "#fff7dc", shd: "#8c3f9c", fog: "#ff7a9c", f0: 34, f1: 150, A: "#ff3d7f", B: "#ff7a3d", C: "#ffdc00", ray: 1, sun: [0, 0.1, 1], rim: "#fff36b", rimA: 0.8, ink: "#160812", sea0: "#7a1f78", sea1: "#ff3d7f", sea2: "#ffdc00" },
+  dawn: { ...base, win: 0.1, key: [0.5, 0.85, -0.25], lit: "#fff0d6", shd: "#957fca", fog: "#f2a58c", f0: 36, f1: 170, A: "#3a4fb4", B: "#f2867a", C: "#ffe08a", cov: 0.42, cl: "#ffd0a0", cd: "#c86a8c", sun: [0.75, 0.06, 0.55], rim: "#fff0b0", rimA: 0.7, ink: "#150c1e", sea0: "#34409a", sea1: "#f2867a", sea2: "#fff0b8" },
+  cold: { ...base, win: 0.02, sun: [0.96, 0.075, 0.26], key: [0.45, 0.7, 0.3], lit: "#d3dfe8", shd: "#7488a6", fog: "#b8c8d4", f0: 14, f1: 90, fa: 0.95, A: "#8fa5ba", B: "#aebfcd", C: "#cfdae0", cov: 0, rim: "#ffffff", rimA: 0.35, ink: "#1a2030", sea0: "#6f8ba4", sea1: "#8fa8bb", sea2: "#dbe6ea" },
+  gold: { ...base, win: 0, key: [0.93, 0.22, 0.28], lit: "#fff0bc", shd: "#c0607e", fog: "#ffc27a", f0: 24, f1: 150, A: "#f0705c", B: "#ffac52", C: "#fff2a6", sun: [0.96, 0.075, 0.26], sunR: 0.075, sunC: "#fffdf0", cov: 0.34, cl: "#fff3c0", cd: "#f28a6a", rim: "#fffbe0", rimA: 1, ink: "#2a0f1c", sea0: "#d8606a", sea1: "#ff9a5a", sea2: "#fff6c8" },
+  day: { ...base, win: 0, key: [0.62, 0.66, -0.42], lit: "#ffffff", shd: "#7b8fdc", fog: "#a9dcf5", f0: 55, f1: 320, fa: 0.8, A: "#1168d8", B: "#3aa6f0", C: "#c9f1ff", cov: 0.55, cl: "#ffffff", cd: "#b9d3f5", rim: "#ffffff", rimA: 0.55, ink: "#0e1030", sea0: "#0a78b8", sea1: "#22b0d4", sea2: "#f4ffff" },
+  memory: { ...base, win: 0, key: [-0.6, 0.6, 0.3], lit: "#ffeec8", shd: "#e09a6a", fog: "#ffd9a0", f0: 16, f1: 80, fa: 0.95, A: "#ffb26a", B: "#ffcf90", C: "#fff0cc", rim: "#fffdf0", rimA: 0.7, ink: "#5a2a1a", far0: 30, far1: 90 },
+};
+const HEX = new Set(["lit", "shd", "fog", "A", "B", "C", "sunC", "cl", "cd", "r1", "r2", "rim", "ink", "sea0", "sea1", "sea2"]);
+const mixc = (a, b, t) => { const x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16), f = (s) => Math.round(((x >> s) & 255) * (1 - t) + ((y >> s) & 255) * t); return "#" + ((f(16) << 16) | (f(8) << 8) | f(0)).toString(16).padStart(6, "0"); };
+export const mixPal = (a, b, t) => { if (t <= 0) return a; if (t >= 1) return b; const o = {}; for (const k in a) { const x = a[k], y = b[k]; o[k] = HEX.has(k) ? mixc(x, y, t) : Array.isArray(x) ? x.map((v, i) => v + (y[i] - v) * t) : x + (y - x) * t; } o.lamp = t < 0.5 ? a.lamp : b.lamp; return o; };
+export const pal = (n, o) => ({ ...(typeof n === "string" ? PAL[n] : n), ...o });
+const cache = new Map(), C = (h) => { let v = cache.get(h); if (!v) { v = col(h); if (cache.size > 4000) cache.clear(); cache.set(h, v); } return v; };
+export function apply(p, t = 0) {
+  G.uMono.value = p.mono; G.uLamp.value.set(p.lamp, 15, 5.6, p.cut); G.uWin.value = p.win; G.uKey.value.set(...p.key).normalize(); G.uLit.value.copy(C(p.lit)); G.uShd.value.copy(C(p.shd));
+  G.uFog.value.set(p.f0, p.f1, p.fa, 0); G.uFogC.value.copy(C(p.fog)); const r = C(p.rim); G.uRim.value.set(r.x, r.y, r.z, p.rimA); G.uInk.value.copy(C(p.ink)); G.uSea.value[0].copy(C(p.sea0)); G.uSea.value[1].copy(C(p.sea1)); G.uSea.value[2].copy(C(p.sea2)); POST.uFar.value.set(p.far0, p.far1);
+  SKY.uA.value.copy(C(p.A)); SKY.uB.value.copy(C(p.B)); SKY.uC.value.copy(C(p.C)); SKY.uStar.value = p.stars; SKY.uSun.value.set(...p.sun, p.sunR); SKY.uSunC.value.copy(C(p.sunC)); SKY.uCov.value = p.cov; SKY.uCl.value.copy(C(p.cl)); SKY.uCd.value.copy(C(p.cd)); SKY.uRay.value.set(p.ray, p.spin || 0, 16, 0); SKY.uR1.value.copy(C(p.r1)); SKY.uR2.value.copy(C(p.r2)); SKY.uSkyT.value = t;
+}

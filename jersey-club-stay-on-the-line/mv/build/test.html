@@ -1,0 +1,13 @@
+<!DOCTYPE html><body style="margin:0;background:#222"><canvas id=v></canvas><script type="module">
+import {T,U,v3,c3,makeSky,makeFrame,Ribbon} from "/js/gfx.js";import {Birds} from "/js/bird.js";
+const f=makeFrame(document.getElementById('v')),W=1600,H=900;f.size(W,H);const s=new T.Scene(),cam=new T.PerspectiveCamera(14,W/H,.5,2000);s.add(makeSky());
+const B=new Birds(100);s.add(B.mesh);
+window.go=(mode)=>{B.clear();
+const M={day:()=>{U.uZen.value=c3('#2f6fb8').multiplyScalar(1);U.uHor.value=c3('#8fb9db');U.uSun.value.set(.5,.6,.6).normalize();U.uSunC.value.set(2.2,2.05,1.8);U.uGlow.value.set(.2,.2,1);U.uCloud.value.set(.5,.25,0,1);U.uCloudL.value.set(1.5,1.5,1.5);U.uCloudD.value.set(.5,.55,.62)},
+back:()=>{U.uZen.value=c3('#c98a2e');U.uHor.value=c3('#e09a3a');U.uSun.value.set(.12,.03,-1).normalize();U.uSunC.value.set(3,2,.9);U.uGlow.value.set(.5,.5,.6);U.uCloud.value.set(.4,.4,2,1)},
+fog:()=>{U.uZen.value=c3('#cfd6d8');U.uHor.value=c3('#e6e9e8');U.uSun.value.set(-.3,.7,.3).normalize();U.uSunC.value.set(.35,.35,.35);U.uGlow.value.set(.2,.2,0);U.uCloud.value.set(0,1,0,1);U.uDisk.value=0}};M[mode]();
+const P=[{},{yaw:.8},{yaw:1.57,ep:.0},{yaw:-1,ep:1,tail:.8,beak:1,hp:-.4,open:.12},{yaw:2.6},{open:1,flap:.7,pitch:.75,yaw:1.2,ep:.6},{open:1,flap:-.3,pitch:.75,yaw:.5,tail:.5},{white:1,yaw:.7}];
+P.forEach((b,i)=>B.put({x:(i%4-1.5)*1.5,y:i<4?.75:-.75,z:0,...b}));B.done();
+if(!window.r){window.r=[.75,-.75].map(y=>{const r=new Ribbon(200);s.add(r.mesh);for(let i=0;i<200;i++)r.set(i,(i-100)*.1,y-.03,0,.03);r.done();return r})}
+cam.position.set(0,.4,14.5);cam.lookAt(0,.35,0);cam.updateMatrixWorld();f.lens.uFocus.value=14.5;f.lens.uAp.value=.6;f.draw(s,cam);return f.R.info.render.triangles};
+window.ready=1</script>
