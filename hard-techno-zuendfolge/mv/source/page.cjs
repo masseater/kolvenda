@@ -1,0 +1,10 @@
+const fs = require('fs');
+const s = fs.readFileSync(__dirname + '/src/mv.js', 'utf8');
+const a = s.indexOf('export const SHOTS = [');
+const z = s.indexOf('\n];', a) + 3;
+const S = (b0, b1, c, o = {}) => [b0, o.ember ? 'e' : 's'];
+const D = (b0, b1, c, o = {}) => [b0, o.red ? 'r' : 'p'];
+const shots = new Function('S', 'D', 'END', `${s.slice(a, z).replace('export const SHOTS =', 'return')}`)(S, D, []);
+const cuts = shots.filter(([, k], i) => k !== shots[i - 1]?.[1]).map(([b, k]) => k + b).join(' ');
+const starts = fs.readFileSync(__dirname + '/dist/site/index.json', 'utf8');
+fs.writeFileSync(__dirname + '/dist/site/index.html', fs.readFileSync(__dirname + '/player.html', 'utf8').replace('STARTS = []', `STARTS = ${starts}`).replace("CUTS = ''", `CUTS = '${cuts}'`));

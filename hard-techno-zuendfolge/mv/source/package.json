@@ -1,0 +1,14 @@
+{
+  "name": "zuendfolge-mv",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --outfile=dist/main.js",
+    "stills": "node render.cjs stills dist/stills",
+    "video": "npm run build && bash full.sh && bash finish.sh"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}
