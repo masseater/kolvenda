@@ -1,0 +1,5 @@
+<!DOCTYPE html><meta charset=utf-8><body style="margin:0;background:#000"><canvas id=c style="display:block"></canvas><script type=module>
+import * as m from "./js/main.js";
+const q=new URLSearchParams(location.search),c=document.getElementById("c");window.__m=m;
+try{await m.init(c,+q.get("res")||.5);m.size(+q.get("w")||960,+q.get("h")||540,+q.get("s")||0);c.style.width="100vw";document.title="ready"}catch(e){console.log("ERR "+e.stack);document.title="fail"}
+</script>

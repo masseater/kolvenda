@@ -1,0 +1,7 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required']});
+await Promise.all([[1280,720,'d'],[390,844,'m'],[844,390,'l']].map(async([w,h,n])=>{const p=await b.newPage({viewport:{width:w,height:h},hasTouch:n!=='d',isMobile:n!=='d'});p.on('pageerror',e=>console.log(n,'PE',e.message));p.on('console',m=>{if(m.type()==='error')console.log(n,m.text())});
+const T0=Date.now();await p.goto('http://127.0.0.1:8137/index.html');await p.waitForFunction(()=>!document.getElementById('go').disabled,{timeout:60000});console.log(n,'ready ms',Date.now()-T0);await p.waitForTimeout(700);await p.screenshot({path:'ui_'+n+'0.png'});
+await p.click('#go');await p.waitForTimeout(2500);await p.screenshot({path:'ui_'+n+'1.png'});
+const r=await p.evaluate(()=>{const s=document.getElementById('seek');s.value=71.8;s.dispatchEvent(new Event('input'));s.dispatchEvent(new Event('change'));return document.documentElement.scrollWidth-innerWidth});await p.waitForTimeout(1500);await p.screenshot({path:'ui_'+n+'2.png'});
+await p.evaluate(()=>document.getElementById('pp').click());await p.waitForTimeout(600);console.log(n,'overflow',r,await p.evaluate(()=>[document.getElementById('clock').textContent,document.getElementById('part').textContent,document.getElementById('sub').innerText,document.getElementById('pp').ariaLabel]));
+}));await b.close()})()
