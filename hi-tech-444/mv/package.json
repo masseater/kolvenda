@@ -1,0 +1,23 @@
+{
+  "name": "444-nin-machi-mv",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.ts",
+    "serve": "node tools/serve.ts",
+    "types": "tsc -p . --noUnusedLocals",
+    "sheet": "node tools/sheet.ts",
+    "one": "node tools/one.ts",
+    "flash": "node tools/flash.ts",
+    "page": "node tools/page.ts",
+    "align": "node tools/align.ts",
+    "font": "node tools/font.ts node_modules/@expo-google-fonts/dela-gothic-one/400Regular/DelaGothicOne_400Regular.ttf"
+  },
+  "devDependencies": {
+    "@expo-google-fonts/dela-gothic-one": "^0.4.1",
+    "@types/node": "^24",
+    "playwright": "1.63.0",
+    "subset-font": "^2.10.0",
+    "typescript": "^7.1.2"
+  }
+}
