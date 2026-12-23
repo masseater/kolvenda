@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>KESSLER MV</title>
+<meta name="claude:search" content="ニューロファンクの曲「KESSLER」のミュージックビデオを再生するページ。軌道上の衛星とロケットが次々に衝突し、破片が地球を覆うまでを、実写風の映像と衝撃波の実験映像で描く。再生、シーク、音量、全画面に対応した動画プレイヤー。music video player, neurofunk, drum and bass, satellite, space debris, Kessler syndrome.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono&display=swap">
+<style>
+:root{color-scheme:dark;--foil:#e9b45c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#000;color:#fff;font:15px/1.6 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;overflow:hidden}
+h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+main{position:relative;height:100%;container-type:size}
+video{display:block;width:100%;height:100%;object-fit:contain}
+button{font:inherit;color:inherit;border:0;padding:0;background:none;cursor:pointer;touch-action:manipulation}
+svg{display:block;fill:currentColor}
+:focus-visible{outline:3px solid #2f7dff;outline-offset:3px}
+[hidden]{display:none!important}
+
+#cover{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;background:#000}
+#art{position:relative;width:min(100cqw,177.78cqh);aspect-ratio:16/9}
+#art img{display:block;width:100%;height:100%}
+#go{position:absolute;left:2.2%;top:58.4%;display:grid;place-items:center;height:max(46px,min(4.6cqw,8.2cqh));aspect-ratio:2;background:#e9e7e2;color:#000}
+#go:hover{background:var(--foil)}
+#go:disabled{background:#555;cursor:default}
+#go svg{height:46%}
+#note{position:absolute;left:calc(4.4% + max(92px,min(9.2cqw,16.4cqh)));top:58.4%;height:max(46px,min(4.6cqw,8.2cqh));display:grid;align-content:center;margin:0;font-size:clamp(13px,min(1.1cqw,1.95cqh),18px);line-height:1.6;white-space:pre-line}
+@container (max-width:760px){#go{left:16px;top:calc(100% + 16px)}#note{left:124px;top:calc(100% + 16px);font-size:14px}}
+
+#bar{position:absolute;inset:auto 0 0;min-height:9.6cqh;display:grid;align-content:center;grid-template-columns:44px auto minmax(0,1fr) 44px 88px 44px;align-items:center;gap:0 10px;padding:6px max(10px,env(safe-area-inset-right)) 6px max(10px,env(safe-area-inset-left));background:#000;transition:opacity .15s}
+#bar button{display:grid;place-items:center;height:44px}
+#bar button:hover{color:var(--foil)}
+#bar svg{height:18px}
+#time{font:14px/1 "B612 Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.off #bar{opacity:0;pointer-events:none}
+.off{cursor:none}
+#line{position:relative;height:44px;display:grid;align-items:center}
+#bar #cuts{grid-area:1/1;display:block;width:100%;height:32px}
+#cuts path{fill:#5a5f68}
+#cuts #past{fill:#fff}
+#seek{grid-area:1/1;margin:0 -8px;width:calc(100% + 16px);height:44px}
+input[type=range]{appearance:none;background:none;cursor:pointer;touch-action:none}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:36px;background:linear-gradient(90deg,transparent 5px,#000 5px 6px,var(--foil) 6px 10px,#000 10px 11px,transparent 11px)}
+input[type=range]::-moz-range-thumb{width:16px;height:36px;border:0;border-radius:0;background:linear-gradient(90deg,transparent 5px,#000 5px 6px,var(--foil) 6px 10px,#000 10px 11px,transparent 11px)}
+#vol{width:88px;height:44px;margin:0}
+#vol::-webkit-slider-runnable-track{height:30px;background:linear-gradient(#fff,#fff) center/calc(100% - 12px) 3px no-repeat}
+#vol::-moz-range-track{height:30px;background:linear-gradient(#fff,#fff) center/calc(100% - 12px) 3px no-repeat}
+@media(pointer:coarse){#bar{grid-template-columns:44px auto minmax(0,1fr) 44px 44px}#vol{display:none}}
+@container (max-width:560px){#bar{grid-template-columns:44px minmax(0,1fr) 44px 44px}#line{grid-column:1/-1;grid-row:1;margin-inline:6px}#vol{display:none}}
+@media(prefers-reduced-motion:reduce){#bar{transition:none}}
+</style>
+</head>
+<body>
+<main id="stage">
+  <h1>KESSLER ミュージックビデオ</h1>
+  <video id="v" playsinline preload="auto"></video>
+  <div id="bar" hidden>
+    <button id="play" aria-label="再生"></button>
+    <span id="time">0:00 / 3:13</span>
+    <div id="line"><svg id="cuts" viewBox="0 0 386 30" preserveAspectRatio="none" aria-hidden="true"><clipPath id="clip"><rect id="run" width="0" height="30"/></clipPath><path id="all"/><path id="past" clip-path="url(#clip)"/></svg><input id="seek" type="range" min="0" max="193.1" step="0.1" value="0" aria-label="再生位置"></div>
+    <button id="mute" aria-label="消音"></button>
+    <input id="vol" type="range" min="0" max="1" step="0.01" value="1" aria-label="音量">
+    <button id="full" aria-label="全画面"></button>
+  </div>
+  <div id="cover">
+    <div id="art"><img src="cover.jpg" alt="地球の上に浮かぶ、金属板でできたKESSLERの文字"><button id="go" aria-label="再生"><svg viewBox="0 0 20 24"><path d="M0 0 20 12 0 24z"/></svg></button><p id="note" role="status">3分13秒。音と点滅する光が出ます。
+通信量は約SIZE MBです。</p></div>
+  </div>
+</main>
+<script>
+{
+  const STARTS = [];
+  const DEBRIS = [];
+  const LAST = 193.16;
+  const ZERO = 0.07;
+  const ICON = {
+    play: '<svg viewBox="0 0 20 24"><path d="M0 0 20 12 0 24z"/></svg>',
+    pause: '<svg viewBox="0 0 20 24"><path d="M1 0h6v24H1zM13 0h6v24h-6z"/></svg>',
+    loud: '<svg viewBox="0 0 26 24"><path d="M0 8h5l7-7v22l-7-7H0zM16 7h3v10h-3zM22 3h3v18h-3z"/></svg>',
+    mute: '<svg viewBox="0 0 26 24"><path d="M0 8h5l7-7v22l-7-7H0zM16 11h10v3H16z"/></svg>',
+    full: '<svg viewBox="0 0 24 24"><path d="M0 0h9v3H3v6H0zM15 0h9v9h-3V3h-6zM0 15h3v6h6v3H0zM21 15h3v9h-9v-3h6z"/></svg>',
+  };
+  const $ = (id) => document.getElementById(id);
+  const [v, stage, bar, cover, note, seek, vol, time] = ['v', 'stage', 'bar', 'cover', 'note', 'seek', 'vol', 'time'].map($);
+  const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+  const say = (t) => { if (note.textContent !== t) note.textContent = t; };
+  const intro = note.textContent;
+
+  const top = Math.log10(DEBRIS.at(-1)) - 2.6;
+  const shape = `M0 30${DEBRIS.map((n, i) => `V${(29 - (28 * Math.max(0, Math.log10(n) - 2.6)) / top).toFixed(1)}H${i + 1}`).join('')}V30z`;
+  $('all').setAttribute('d', shape);
+  $('past').setAttribute('d', shape);
+
+  const Source = window.MediaSource ?? window.ManagedMediaSource;
+  const TYPE = 'video/mp4; codecs="avc1.640028,mp4a.40.2"';
+  let started = false;
+  let buffer = null;
+  let current = -1;
+  let request = null;
+  let wake = () => {};
+  const sleep = (ms) => new Promise((k) => { wake = k; setTimeout(k, ms); });
+  const at = (t) => Math.max(0, STARTS.findLastIndex((s) => s <= t + 0.01));
+  const have = (i) => {
+    const [a, z] = [STARTS[i] + 0.1, (STARTS[i + 1] ?? LAST) - 0.1];
+    for (let k = 0; k < v.buffered.length; k++) if (v.buffered.start(k) <= a && v.buffered.end(k) >= z) return true;
+    return false;
+  };
+  const wanted = () => {
+    const limit = v.currentTime + (started ? 30 : 1);
+    for (let i = at(v.currentTime); i < STARTS.length && STARTS[i] < limit; i++) if (!have(i)) return i;
+    return -1;
+  };
+  const settled = () => (buffer.updating ? new Promise((k) => buffer.addEventListener('updateend', k, { once: true })) : null);
+  const trim = async (behind) => {
+    const end = v.currentTime - behind;
+    if (!v.buffered.length || v.buffered.start(0) >= end) return;
+    await settled();
+    buffer.remove(0, end);
+    await settled();
+  };
+  const append = async (parts, signal) => {
+    const bytes = new Uint8Array(await new Blob(parts).arrayBuffer());
+    for (let tries = 0; ; tries++) {
+      await settled();
+      if (signal.aborted) throw signal.reason;
+      try {
+        buffer.appendBuffer(bytes);
+        return settled();
+      } catch (e) {
+        if (e.name !== 'QuotaExceededError' || tries > 60) throw e;
+        await trim(3);
+        await sleep(500);
+      }
+    }
+  };
+  const load = async (i, signal) => {
+    const res = await fetch(`v/${String(i).padStart(2, '0')}.mp4`, { signal });
+    if (!res.ok) throw new Error(String(res.status));
+    const reader = res.body.getReader();
+    let parts = [];
+    let size = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (value) {
+        parts.push(value);
+        size += value.length;
+      }
+      if (size && (done || size > 5e5)) {
+        await append(parts, signal);
+        parts = [];
+        size = 0;
+      }
+      if (done) return;
+    }
+  };
+  const feed = async (source) => {
+    let failed = 0;
+    for (;;) {
+      const i = wanted();
+      if (i < 0) {
+        if (have(STARTS.length - 1) && source.readyState === 'open' && !buffer.updating) source.endOfStream();
+        await sleep(250);
+        continue;
+      }
+      current = i;
+      request = new AbortController();
+      const { signal } = request;
+      try {
+        await trim(20);
+        await load(i, signal);
+        failed = 0;
+      } catch {
+        await settled();
+        if (source.readyState === 'open') buffer.abort();
+        if (!signal.aborted) {
+          failed++;
+          if (failed > 2) {
+            say('読み込めません。通信を確かめてください。\n自動でやり直しています。');
+            time.textContent = '読み込めません';
+          }
+          await sleep(Math.min(8000, 400 * 2 ** failed));
+        }
+      }
+      current = -1;
+    }
+  };
+  if (Source?.isTypeSupported(TYPE)) {
+    const source = new Source();
+    v.disableRemotePlayback = true;
+    v.src = URL.createObjectURL(source);
+    source.addEventListener('sourceopen', () => {
+      if (buffer) return;
+      buffer = source.addSourceBuffer(TYPE);
+      source.duration = LAST;
+      feed(source);
+    });
+  } else {
+    say('このブラウザでは再生できません。\nChrome、Edge、Safariの新しい版で開いてください。');
+    $('go').disabled = true;
+  }
+
+  let dragging = false;
+  let timer = 0;
+  const paint = (t) => $('run').setAttribute('width', (t / LAST) * 386);
+  const draw = () => {
+    if (dragging) return;
+    seek.value = v.currentTime;
+    paint(v.currentTime);
+    seek.setAttribute('aria-valuetext', clock(v.currentTime));
+    time.textContent = `${clock(v.currentTime)} / 3:13`;
+  };
+  const icons = () => {
+    $('play').innerHTML = v.paused ? ICON.play : ICON.pause;
+    $('play').setAttribute('aria-label', v.paused ? '再生' : '一時停止');
+    const quiet = v.muted || v.volume === 0;
+    $('mute').innerHTML = quiet ? ICON.mute : ICON.loud;
+    $('mute').setAttribute('aria-label', quiet ? '音を出す' : '消音');
+    vol.value = v.muted ? 0 : v.volume;
+  };
+  const show = () => {
+    stage.classList.remove('off');
+    clearTimeout(timer);
+    timer = setTimeout(() => { if (!v.paused && !dragging && !bar.contains(document.querySelector(':focus-visible'))) stage.classList.add('off'); }, 2200);
+  };
+  const jump = (t) => {
+    v.currentTime = Math.min(LAST - 0.1, Math.max(ZERO, t));
+    draw();
+    show();
+  };
+  const play = () => {
+    started = true;
+    if (!cover.hidden) say('読み込んでいます');
+    if (v.ended || v.currentTime < ZERO) v.currentTime = ZERO;
+    wake();
+    v.play().catch((e) => { if (e.name === 'NotAllowedError') say('もう一度押してください。'); });
+  };
+  const toggle = () => (v.paused || v.ended ? play() : v.pause());
+  const screen = () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (stage.requestFullscreen) stage.requestFullscreen().catch(() => {});
+    else v.webkitEnterFullscreen?.();
+  };
+
+  $('go').onclick = play;
+  $('play').onclick = toggle;
+  $('mute').onclick = () => {
+    v.muted = !(v.muted || v.volume === 0);
+    if (!v.muted && v.volume === 0) v.volume = 1;
+  };
+  $('full').innerHTML = ICON.full;
+  $('full').onclick = screen;
+  $('full').hidden = !(document.fullscreenEnabled || v.webkitEnterFullscreen);
+  vol.oninput = () => {
+    v.muted = false;
+    v.volume = vol.value;
+  };
+  seek.oninput = () => {
+    dragging = true;
+    paint(+seek.value);
+    time.textContent = `${clock(+seek.value)} / 3:13`;
+  };
+  seek.onchange = () => {
+    dragging = false;
+    jump(+seek.value);
+  };
+  let touched = false;
+  v.onpointerdown = (e) => { touched = e.pointerType === 'touch' && stage.classList.contains('off'); };
+  v.onclick = () => (touched ? show() : (toggle(), show()));
+  v.ondblclick = screen;
+  stage.onpointermove = (e) => { if (e.pointerType !== 'touch') show(); };
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || $('go').disabled) return;
+    const k = e.key.toLowerCase();
+    if (k === 'k' || (k === ' ' && e.target.tagName !== 'BUTTON')) toggle();
+    else if (k === 'f') screen();
+    else if (k === 'm') $('mute').click();
+    else if (k === 'arrowleft' && e.target !== vol && cover.hidden) jump(v.currentTime - 5);
+    else if (k === 'arrowright' && e.target !== vol && cover.hidden) jump(v.currentTime + 5);
+    else return;
+    e.preventDefault();
+    show();
+  });
+  v.onloadedmetadata = () => { if (v.currentTime < ZERO) v.currentTime = ZERO; };
+  v.ontimeupdate = draw;
+  v.onvolumechange = icons;
+  v.onplay = v.onpause = () => {
+    icons();
+    show();
+  };
+  v.onplaying = () => {
+    cover.hidden = true;
+    bar.hidden = false;
+    say(intro);
+    draw();
+    show();
+  };
+  v.onwaiting = () => {
+    if (v.ended || !started) return;
+    time.textContent = '読み込み中';
+    show();
+  };
+  v.onseeking = () => {
+    const i = at(v.currentTime);
+    if (current >= 0 && i !== current && !have(i)) request.abort();
+    wake();
+  };
+  v.onended = () => {
+    bar.hidden = true;
+    cover.hidden = false;
+    $('go').focus({ preventScroll: true });
+  };
+  icons();
+}
+</script>
+</body>
+</html>
