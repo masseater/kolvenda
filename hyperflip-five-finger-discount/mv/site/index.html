@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>five finger discount</title>
+<meta name="claude:search" content="HyperFlip曲「five finger discount」（185 BPM、2分25秒）のミュージックビデオ。動画ファイルを使わず、曲の再生に合わせてブラウザが3Dの全カットをその場で描く。深夜のコンビニで、五色の指を持つ手が5つの商品を盗み、店員に追われる。曲の切り刻みと同じ順番で映像も切り刻まれる。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+@font-face{font-family:dela;src:url(fonts/dela.woff2) format("woff2")}
+@font-face{font-family:potta;src:url(fonts/potta.woff2) format("woff2")}
+@font-face{font-family:dot16;src:url(fonts/dot16.woff2) format("woff2")}
+@font-face{font-family:reggae;src:url(fonts/reggae.woff2) format("woff2")}
+@font-face{font-family:mur;src:url(fonts/mur.woff2) format("woff2")}
+@font-face{font-family:rampart;src:url(fonts/rampart.woff2) format("woff2")}
+@font-face{font-family:ean;src:url(fonts/ean.woff2) format("woff2")}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#15102b;overflow:hidden;overscroll-behavior:none}
+body{display:grid;place-items:center}
+[hidden]{display:none!important}
+#stage{position:relative;overflow:hidden;background:#15102b;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#v{width:100%;height:100%;display:block;touch-action:manipulation}
+#front{position:absolute;left:6%;top:72%;display:flex;flex-direction:column;align-items:flex-start;gap:1.4em}
+#front.end{left:51%;top:43%}
+#go{font:max(20px,3.6em)/1 dela,sans-serif;color:#fff;background:#e8122b;border:max(3px,.11em) solid #15102b;box-shadow:.12em .14em 0 #15102b;border-radius:0;padding:.42em 1.1em .5em;min-height:48px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+#front.end #go{font-size:max(17px,2.2em)}
+#go:hover{background:#1f4bff}
+#go:active{transform:translate(.1em,.12em);box-shadow:none}
+#note{margin:0;font:max(11px,1.45em)/1.5 mur,sans-serif;color:#15102b}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:10px max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:rgba(255,253,245,.97);border-top:4px solid #15102b;transform:translateY(105%);transition:transform .14s ease-out;font:14px/1 mur,sans-serif;color:#15102b}
+#bar.on{transform:none}
+#bar button{font:inherit;color:#15102b;background:#fffdf5;border:2px solid #15102b;border-radius:0;min-width:64px;min-height:44px;padding:0 10px;cursor:pointer;white-space:nowrap}
+#bar button:hover{background:#ffe600}
+#bar button:active{background:#15102b;color:#fff}
+#bar button:focus-visible,#go:focus-visible{outline:3px solid #1f4bff;outline-offset:3px}
+#line{position:relative;flex:1;height:44px;min-width:60px}
+#wv{position:absolute;inset:2px 0;width:100%;height:40px}
+#seek{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#line:has(:focus-visible){outline:3px solid #1f4bff;outline-offset:3px}
+#tm{font:18px/1 dot16,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:620px){#bar{flex-wrap:wrap;gap:10px}#line{order:-1;flex:1 0 100%}#tm{margin-left:auto;order:5}#bar button{min-width:56px}}
+@media (max-aspect-ratio:5/4){#stage{overflow:visible}#note{position:fixed;left:6%;right:6%;top:calc(50% + 28.125vw + 14px);font-size:13px;color:#fffdf5}#front.end{position:fixed;left:6%;top:calc(50% + 28.125vw + 18px)}}
+@media (prefers-reduced-motion:reduce){#bar{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="v" role="img" aria-label="five finger discount のミュージックビデオ"></canvas>
+<div id="front">
+<button id="go" type="button">再生</button>
+<p id="note">音が出ます。画面が激しく切り替わり、点滅します。</p>
+</div>
+</div>
+<div id="bar" hidden>
+<button id="pp" type="button">再生</button>
+<div id="line"><canvas id="wv" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="1000" value="0" aria-label="再生位置"></div>
+<span id="tm">0:00 / 2:25</span>
+<button id="mu" type="button" aria-pressed="false">消音</button>
+<button id="fs" type="button">全画面</button>
+</div>
+<noscript>この映像はJavaScriptで描いています。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
