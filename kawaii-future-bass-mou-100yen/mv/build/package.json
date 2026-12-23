@@ -1,0 +1,21 @@
+{
+  "name": "build",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@expo-google-fonts/dotgothic16": "^0.4.2",
+    "@expo-google-fonts/mochiy-pop-one": "^0.4.1",
+    "@expo-google-fonts/mochiy-pop-p-one": "^0.4.1",
+    "@expo-google-fonts/potta-one": "^0.4.1",
+    "@expo-google-fonts/rocknroll-one": "^0.4.2",
+    "esbuild": "^0.28.2",
+    "three": "0.187.0"
+  }
+}

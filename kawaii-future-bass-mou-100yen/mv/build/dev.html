@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><meta charset=utf-8><base href="/"><link rel=icon href="data:,"><style>
+@font-face{font-family:pop;src:url(fonts/pop.woff2)}@font-face{font-family:dot;src:url(fonts/dot.woff2)}body{margin:0;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+<script type="importmap">{"imports":{"three":"/vendor/three.min.js"}}</script></head><canvas id=c></canvas>
+<script type="module">
+await Promise.all([document.fonts.load("40px pop","もA"),document.fonts.load("16px dot","もA")]);
+const {makeLook}=await import("/js/look.js");const {makeDirector}=await import("/js/director.js");
+const look=makeLook(c);look.size(innerWidth,innerHeight,1);const d=makeDirector(look);
+window.shot=(p)=>{const t=performance.now();d.invalidate();d.draw(p);const g=look.r.getContext();const b=new Uint8Array(4);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);return Math.round(performance.now()-t)};window.dir=d;window.look=look;
+window.grab=(p)=>{const ms=shot(p);return [c.toDataURL('image/jpeg',.86),ms]};
+window.done=1;
+</script></html>

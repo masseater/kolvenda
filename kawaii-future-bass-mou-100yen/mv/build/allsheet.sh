@@ -1,0 +1,1 @@
+for r in "0 51" "51 102" "102 154"; do set -- $r; l=""; for ((b=$1;b<$2;b++)); do l="$l $b.5 $b.13"; done; node sheet.cjs ../shots/all$1.jpg 320 180 12 $l; done > ../shots/all.log 2>&1; echo done >> ../shots/all.log
