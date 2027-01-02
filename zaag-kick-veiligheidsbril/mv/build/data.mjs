@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import opentype from "opentype.js";
+import { decompress } from "wawoff2";
 
 const plan = JSON.parse(readFileSync(process.argv[2], "utf8"));
 const r = (x, d = 4) => +x.toFixed(d);
@@ -31,11 +32,12 @@ const data = {
 };
 writeFileSync(new URL("../src/data.json", import.meta.url), JSON.stringify(data));
 
-const load = (p) => opentype.parse(new Uint8Array(readFileSync(p)).buffer);
+const load = async (p) => opentype.parse(new Uint8Array(await decompress(readFileSync(p))).buffer);
 const dir = new URL("../node_modules/@fontsource/", import.meta.url).pathname;
-const latin = load(dir + "barlow-condensed/files/barlow-condensed-latin-700-normal.woff");
-const jpFiles = readdirSync(dir + "biz-udpgothic/files").filter((f) => f.endsWith("-700-normal.woff"));
-const jp = jpFiles.map((f) => load(dir + "biz-udpgothic/files/" + f));
+const latin = await load(dir + "barlow-condensed/files/barlow-condensed-latin-700-normal.woff2");
+const jpFiles = readdirSync(dir + "biz-udpgothic/files").filter((f) => f.endsWith("-700-normal.woff2"));
+const jp = [];
+for (const f of jpFiles) jp.push(await load(dir + "biz-udpgothic/files/" + f));
 const glyph = (ch) => {
   for (const f of ch.charCodeAt(0) < 0x250 ? [latin] : jp) {
     const i = f.charToGlyphIndex(ch);
